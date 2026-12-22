@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><base href="/mg5/"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MG5 | Carruseles HTML5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f8;color:#0a1029;font:15px Arial,sans-serif}header{background:#050b22;color:white;padding:25px 5vw;display:flex;gap:18px;align-items:center;border-bottom:4px solid #ed173b}header img{width:52px}h1{margin:3px 0;font-size:26px}small{letter-spacing:2px;font-size:10px}main{max-width:1120px;margin:auto;padding:24px 14px}nav{display:flex;flex-wrap:wrap;gap:7px}button,a{cursor:pointer;border:1px solid #ccd0da;color:inherit;background:white;border-radius:6px;padding:10px 13px;font-weight:bold;text-decoration:none;font-size:13px}button[aria-pressed=true]{background:#09112b;color:white;border-color:#09112b}article{margin:18px 0 0;background:white;border:1px solid #dfe1e7;border-radius:10px}section{display:flex;align-items:center;gap:10px;padding:14px;flex-wrap:wrap;border-bottom:1px solid #eee}strong{margin-right:auto}#stage{padding:20px 0;overflow:auto;background:radial-gradient(#dce0e6 .75px,transparent .85px) 0 0/12px 12px}iframe{border:0;display:block;margin:auto}p{line-height:1.55;margin:0;padding:16px;color:#464c62}a{color:#c61332}
+</style><header><img alt="MG" src="mg.webp"><div><small>PROPUESTA DIGITAL</small><h1>MG5 · Carruseles HTML5</h1></div></header>
+<main><nav></nav><article><section><strong></strong><button id="replay">↻ Reproducir</button><a target="_blank" rel="noopener">Abrir pieza ↗</a></section><div id="stage"></div><p></p></article></main>
+<script>
+const sizes=['300x250','320x250','300x600','600x314','728x90','920x250','300x50']
+function select(size){
+const [w,h]=size.split('x'),src='MG5-'+size+'.html'
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.value===size))
+document.querySelector('strong').textContent='MG5 · '+w+' × '+h+' px'
+document.querySelector('a').href=src
+document.querySelector('#stage').innerHTML='<iframe title="MG5 '+size+'" width="'+w+'" height="'+h+'" src="'+src+'"></iframe>'
+document.querySelector('p').textContent=(h==='50'?'Versión móvil de tres momentos. El modelo, la oferta y el botón tienen su propio espacio para facilitar la lectura.':'El carrusel presenta el vehículo, la oferta, el equipamiento y el botón de contacto.')+' Usa las flechas para detener el avance automático y revisar cada pantalla. El botón «Me interesa» abre la página del MG5 en una nueva pestaña.'
+document.querySelector('#replay').onclick=()=>select(size)
+}
+for(let size of sizes){let b=document.createElement('button');b.value=size;b.textContent=size.replace('x',' × ');b.onclick=()=>select(size);document.querySelector('nav').append(b)}
+select(sizes[0])
+</script></html>
